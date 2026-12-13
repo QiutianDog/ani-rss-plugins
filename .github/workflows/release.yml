@@ -20,11 +20,10 @@ jobs:
       - name: Build
         run: |
           version=$(mvn help:evaluate -Dexpression=project.version -q -DforceStdout)
-          ani_version=$(mvn help:evaluate -Dexpression=ani-rss.version -q -DforceStdout)
           echo "version=v$version" >> $GITHUB_ENV
 
-          git clone --depth 1 --branch "v$ani_version" https://github.com/wushuo894/ani-rss.git _ani-rss \
-            || git clone --depth 1 https://github.com/wushuo894/ani-rss.git _ani-rss
+          git clone --depth 1 --branch "v$version" https://github.com/wushuo894/ani-rss.git _ani-rss \
+            || git clone --depth 1 --branch test https://github.com/wushuo894/ani-rss.git _ani-rss
           mvn -B install -DskipTests -Dskip.installnodeandpnpm=true -Dskip.pnpm=true -f _ani-rss/pom.xml
           rm -rf _ani-rss
 
