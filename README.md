@@ -1,20 +1,32 @@
 # ani-rss-plugin
 
-`ani-rss` 官方外部插件聚合工程，用于扩展内置下载器等能力（要求 JDK 25+，`ani-rss >= 4.0.0`）。
+`ani-rss` 官方外部插件聚合工程，用于扩展下载器、通知渠道、WebUI 等能力（要求 JDK 25+，`ani-rss >= 4.0.0`）。
 
 ## 模块列表
 
-| 模块                    | 说明                                                                                         | 产物文件名                  |
-|:------------------------|:---------------------------------------------------------------------------------------------|:----------------------------|
-| `ani-rss-plugin-gopeed` | [Gopeed（够快下载器）](https://gopeed.com) 下载器插件，支持 Basic Auth 与 `X-Api-Token` 鉴权 | `ani-rss-plugin-gopeed.jar` |
+| 模块 | 类型 | 说明 | 产物文件名 |
+| :--- | :--- | :--- | :--- |
+| `ani-rss-plugin-gopeed` | `download` | [Gopeed（够快下载器）](https://gopeed.com) 下载器插件，支持 Basic Auth 与 `X-Api-Token` 鉴权 | `ani-rss-plugin-gopeed.jar` |
+| `ani-rss-plugin-feishu` | `notification` | 飞书自定义群机器人通知插件，支持普通文本与 HmacSHA256 签名校验 | `ani-rss-plugin-feishu.jar` |
 
 ## 安装与使用
 
-1. 将编译好的插件 JAR（如 `ani-rss-plugin-gopeed.jar`）放入 `ani-rss` 配置目录下的 `plugins/` 文件夹（如
-   `config/plugins/`）。
-2. 重启 `ani-rss`，启动日志中出现 `已装载插件 ...` 与 `注册下载器插件 ...` 即表示加载成功。
-    - 也可配合 Spring Boot 原生参数启动：`java -Dloader.path=./plugins -jar ani-rss.jar`。
-3. 打开 WebUI，前往 **设置 → 下载**，即可在下载器列表中选择带「插件」徽标的下载器并测试连接。
+### 方式一：WebUI 插件市场（推荐）
+
+1. 打开 `ani-rss` WebUI，前往 **设置 → 插件**。
+2. 从插件源浏览并点击安装，或点击 **上传插件** 直接上传本地 `.jar` 文件。
+3. 安装、更新或卸载插件后，按页面提示重启 `ani-rss` 即可生效。
+
+### 方式二：手动放置 JAR
+
+1. 将插件 JAR（如 `ani-rss-plugin-gopeed.jar`）放入 `ani-rss` 配置目录下的 `plugins/` 文件夹（如 `config/plugins/`）。
+2. 重启 `ani-rss`，启动日志中出现插件加载与注册日志即表示加载成功。
+
+### 使用入口
+
+- **下载器插件**：前往 **设置 → 下载**，在下载器列表中选择带「插件」徽标的下载器并测试连接。
+- **通知插件**：前往 **设置 → 通知**，新增通知并选择 **插件** 类型，选择已安装的通知插件并填写表单后即可测试发送。
+- **WebUI 插件**：安装并重启后自动生效；卸载并重启即可恢复默认内置 WebUI。
 
 ## 本地编译
 
@@ -33,8 +45,7 @@ mvn clean package
 
 ## `plugin.json` 清单规范
 
-每个插件 JAR 根目录（`src/main/resources/plugin.json`）应包含 `plugin.json`，用于记录插件信息、GitHub Release 更新源以及最低
-`ani-rss` 版本限制：
+每个插件 JAR 根目录（`src/main/resources/plugin.json`）应包含 `plugin.json`，用于声明插件元信息、类型、GitHub Release 更新源、最低 `ani-rss` 版本限制以及扩展参数：
 
 ```json
 {
@@ -42,42 +53,112 @@ mvn clean package
   "description": "Gopeed（够快下载器）下载器插件",
   "owner": "wushuo894",
   "repo": "ani-rss-plugin",
-  "version": "${project.version}",
+  "version": "${plugin-version}",
   "filename": "${project.artifactId}.jar",
-  "minVersion": "${ani-rss.version}"
+  "minVersion": "${project.version}",
+  "type": "download"
 }
 ```
 
-| 字段          | 说明                                                           |
-|:--------------|:---------------------------------------------------------------|
-| `name`        | 插件名称                                                       |
-| `description` | 插件简介                                                       |
-| `owner`       | GitHub 仓库所有者                                              |
-| `repo`        | GitHub 仓库名                                                  |
-| `version`     | 插件当前版本号                                                 |
-| `filename`    | GitHub Release 附件中对应的 JAR 文件名（需与发布附件完全一致） |
-| `minVersion`  | 要求的最低 `ani-rss` 版本，低于该版本时主程序将自动跳过加载    |
+| 字段 | 必填 | 说明 |
+| :--- | :---: | :--- |
+| `name` | 是 | 插件名称 |
+| `description` | 是 | 插件简介 |
+| `owner` | 是 | GitHub 仓库所有者 |
+| `repo` | 是 | GitHub 仓库名 |
+| `version` | 是 | 插件自身版本号（如 `1.0.0`，通过子模块 `<plugin-version>` 属性注入） |
+| `filename` | 是 | GitHub Release 附件中对应的 JAR 文件名（需与发布附件完全一致） |
+| `minVersion` | 是 | 要求的最低 `ani-rss` 版本（通过父工程 `${project.version}` 注入），低于该版本时主程序将自动跳过加载 |
+| `type` | 是 | 插件类型：`download`（下载器）、`notification`（通知）、`webui`（WebUI） |
+| `params` | 否 | 插件扩展参数对象（如通知插件通过 `params.fields` 声明前端配置表单） |
 
-## 开发新下载器插件
+## 开发新插件
+
+### 公共步骤
 
 1. 在 `ani-rss-plugin/pom.xml` 的 `<modules>` 中新增子模块目录。
-2. 子模块 `pom.xml` 只需继承父工程：
+2. 子模块 `pom.xml` 继承父工程并声明独立的 `<plugin-version>`：
    ```xml
    <parent>
        <groupId>ani.rss</groupId>
        <artifactId>ani-rss-plugin</artifactId>
        <version>4.0.0</version>
    </parent>
+
+   <properties>
+       <plugin-version>1.0.0</plugin-version>
+   </properties>
+
    <artifactId>ani-rss-plugin-xxx</artifactId>
    ```
-3. 在 `ani.rss.download` 包下新建下载器类，实现 `BaseDownload` 接口并标注 `@Component`（类名即为 WebUI 显示的下载器名称）。
-4. 在 `src/main/resources/plugin.json` 中填写插件清单。
-5. 执行 `mvn clean package` 打包并放入 `plugins/` 目录即可。
+3. 在 `src/main/resources/plugin.json` 中填写插件清单。
+4. 执行 `mvn clean package` 打包，产物位于 `dist/ani-rss-plugin-xxx.jar`。
 
-## 开发 WebUI 插件
+### 开发下载器插件（`type: "download"`）
 
-插件同样支持替换或扩展前端静态页面：
+1. 在 `ani.rss.download` 包下新建下载器类，实现 `BaseDownload` 接口并标注 `@Component`（类名即为 WebUI 显示的下载器名称）。
+2. 在 `plugin.json` 中设置 `"type": "download"`。
 
-1. 将构建好的前端静态资源（含 `index.html` 与 `assets/`）放到插件 JAR 的 `META-INF/resources/` 目录（对应 Maven 模块中的 `src/main/resources/META-INF/resources/`）。
-2. 在 JAR 根目录放置标准 `plugin.json`。
-3. 安装该 JAR 到 `plugins/` 并重启后，`ani-rss` 会自动优先挂载插件内的 `META-INF/resources/` 静态资源，卸载并重启即可恢复默认内置 WebUI。
+### 开发通知插件（`type: "notification"`）
+
+通知插件无需编写任何前端代码，主程序会根据 `plugin.json` 中的 `params.fields` 自动渲染配置表单：
+
+1. 在 `ani.rss.notification` 包下新建通知类，实现 `BaseNotification` 接口并标注 `@Component`。
+2. 在 `send(NotificationConfig, Ani, String, NotificationStatusEnum)` 中通过 `notificationConfig.getPluginParams()` 读取用户填写的表单参数。
+3. 在 `plugin.json` 中设置 `"type": "notification"`，并在 `params.fields` 中声明表单项：
+   ```json
+   {
+     "name": "飞书机器人",
+     "description": "飞书自定义群机器人通知插件，支持普通文本与签名校验。",
+     "owner": "wushuo894",
+     "repo": "ani-rss-plugin",
+     "version": "${plugin-version}",
+     "filename": "${project.artifactId}.jar",
+     "minVersion": "${project.version}",
+     "type": "notification",
+     "params": {
+       "fields": [
+         {
+           "key": "webhook",
+           "label": "Webhook 地址",
+           "type": "text",
+           "required": true,
+           "placeholder": "https://open.feishu.cn/open-apis/bot/v2/hook/xxxx"
+         },
+         {
+           "key": "secret",
+           "label": "签名密钥",
+           "type": "password",
+           "placeholder": "可选，若飞书机器人开启签名校验请填写"
+         },
+         {
+           "key": "title",
+           "label": "消息标题",
+           "type": "text",
+           "default": "ANI-RSS 通知",
+           "placeholder": "ANI-RSS 通知"
+         }
+       ]
+     }
+   }
+   ```
+
+`params.fields` 单项支持的字段属性：
+
+| 属性 | 说明 |
+| :--- | :--- |
+| `key` | 参数键名，对应 `notificationConfig.getPluginParams()` 中的 key |
+| `label` | 表单显示标签（缺省时使用 `key`） |
+| `type` | 控件类型，支持 `text`、`password`、`textarea`、`number`、`switch`、`select`（默认 `text`） |
+| `required` | 是否必填（布尔值） |
+| `default` | 默认值，新增配置或切换插件时自动填充 |
+| `placeholder` | 输入框占位提示 |
+| `desc` | 字段下方辅助说明文案 |
+| `min` / `max` | `number` 类型的最小 / 最大值 |
+| `options` | `select` 类型的选项数组，支持字符串或 `{ "label": "...", "value": "..." }` 对象 |
+
+### 开发 WebUI 插件（`type: "webui"`）
+
+1. 将构建好的前端静态资源（含 `index.html` 与 `assets/`）放到插件 JAR 的 `META-INF/resources/` 目录（注意对该目录关闭 Maven 资源过滤 `<filtering>false</filtering>`，避免破坏二进制或 JS 文件）。
+2. 在 JAR 根目录放置 `plugin.json` 并设置 `"type": "webui"`。
+3. 同一时间仅允许安装一个 WebUI 插件，在插件市场安装或上传新的 WebUI 插件时会自动移除旧的 WebUI 插件；卸载并重启即可恢复默认内置 WebUI。
