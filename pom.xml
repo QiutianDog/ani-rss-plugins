@@ -11,6 +11,7 @@
     <modules>
         <module>ani-rss-plugin-gopeed</module>
         <module>ani-rss-plugin-feishu</module>
+        <module>ani-rss-plugin-plex</module>
     </modules>
 
     <properties>

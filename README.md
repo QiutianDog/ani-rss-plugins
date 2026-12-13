@@ -8,6 +8,7 @@
 | :--- | :--- | :--- | :--- |
 | `ani-rss-plugin-gopeed` | `download` | [Gopeed（够快下载器）](https://gopeed.com) 下载器插件，支持 Basic Auth 与 `X-Api-Token` 鉴权 | `ani-rss-plugin-gopeed.jar` |
 | `ani-rss-plugin-feishu` | `notification` | 飞书自定义群机器人通知插件，支持普通文本与 HmacSHA256 签名校验 | `ani-rss-plugin-feishu.jar` |
+| `ani-rss-plugin-plex` | `notification` | Plex 媒体库刷新通知插件，支持指定媒体库名称/ID、延迟刷新与强制刷新元数据 | `ani-rss-plugin-plex.jar` |
 
 ## 安装与使用
 

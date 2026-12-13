@@ -1,0 +1,51 @@
+{
+  "name": "Plex 刷新",
+  "description": "Plex 媒体库刷新通知插件，支持指定媒体库名称或 ID、延迟刷新与强制刷新元数据。",
+  "owner": "wushuo894",
+  "repo": "ani-rss-plugin",
+  "version": "${plugin-version}",
+  "filename": "${project.artifactId}.jar",
+  "minVersion": "${project.version}",
+  "type": "notification",
+  "params": {
+    "fields": [
+      {
+        "key": "host",
+        "label": "Plex 地址",
+        "type": "text",
+        "required": true,
+        "placeholder": "http://127.0.0.1:32400"
+      },
+      {
+        "key": "token",
+        "label": "X-Plex-Token",
+        "type": "password",
+        "required": true,
+        "placeholder": "请输入 Plex 认证令牌",
+        "desc": "可在 Plex 网页端任意媒体的「获取信息 → 查看 XML」链接参数中找到 X-Plex-Token"
+      },
+      {
+        "key": "libraries",
+        "label": "媒体库",
+        "type": "text",
+        "placeholder": "留空刷新全部，多个用逗号分隔（如：番剧,电影 或 1,2）",
+        "desc": "支持填写媒体库名称或 Section ID，留空将刷新全部媒体库"
+      },
+      {
+        "key": "delayed",
+        "label": "延迟（秒）",
+        "type": "number",
+        "default": 0,
+        "min": 0,
+        "desc": "收到通知后等待指定秒数再触发扫库（测试通知时跳过延迟）"
+      },
+      {
+        "key": "force",
+        "label": "强制刷新元数据",
+        "type": "switch",
+        "default": false,
+        "desc": "开启后将附带 force=1 参数重新拉取元数据，常规增量扫库建议保持关闭"
+      }
+    ]
+  }
+}
