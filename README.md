@@ -1,6 +1,6 @@
 # ani-rss-plugin
 
-`ani-rss` 官方外部插件聚合工程，用于扩展内置下载器等能力（要求 JDK 25+，`ani-rss >= 3.3.9`）。
+`ani-rss` 官方外部插件聚合工程，用于扩展内置下载器等能力（要求 JDK 25+，`ani-rss >= 4.0.0`）。
 
 ## 模块列表
 
@@ -66,10 +66,18 @@ mvn clean package
    <parent>
        <groupId>ani.rss</groupId>
        <artifactId>ani-rss-plugin</artifactId>
-       <version>3.3.9</version>
+       <version>4.0.0</version>
    </parent>
    <artifactId>ani-rss-plugin-xxx</artifactId>
    ```
 3. 在 `ani.rss.download` 包下新建下载器类，实现 `BaseDownload` 接口并标注 `@Component`（类名即为 WebUI 显示的下载器名称）。
 4. 在 `src/main/resources/plugin.json` 中填写插件清单。
 5. 执行 `mvn clean package` 打包并放入 `plugins/` 目录即可。
+
+## 开发 WebUI 插件
+
+插件同样支持替换或扩展前端静态页面：
+
+1. 将构建好的前端静态资源（含 `index.html` 与 `assets/`）放到插件 JAR 的 `META-INF/resources/` 目录（对应 Maven 模块中的 `src/main/resources/META-INF/resources/`）。
+2. 在 JAR 根目录放置标准 `plugin.json`。
+3. 安装该 JAR 到 `plugins/` 并重启后，`ani-rss` 会自动优先挂载插件内的 `META-INF/resources/` 静态资源，卸载并重启即可恢复默认内置 WebUI。
