@@ -10,6 +10,7 @@
 
     <modules>
         <module>ani-rss-plugin-gopeed</module>
+        <module>ani-rss-plugin-feishu</module>
     </modules>
 
     <properties>
