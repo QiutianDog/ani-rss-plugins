@@ -1,0 +1,53 @@
+{
+  "name": "桌面端系统通知",
+  "description": "通过 ani-rss-desktop 弹出 macOS / Windows / Linux 原生系统通知，零配置自动连接桌面端，支持附带番剧封面与静音模式。",
+  "owner": "wushuo894",
+  "repo": "ani-rss-plugin",
+  "version": "${plugin-version}",
+  "filename": "${project.artifactId}.jar",
+  "minVersion": "${project.version}",
+  "type": "notification",
+  "params": {
+    "fields": [
+      {
+        "key": "title",
+        "label": "消息标题",
+        "type": "text",
+        "placeholder": "留空默认使用番剧标题或 ANI-RSS"
+      },
+      {
+        "key": "withImage",
+        "label": "附带番剧封面",
+        "type": "switch",
+        "default": true,
+        "desc": "开启后将本地缓存的番剧封面作为系统通知附件显示"
+      },
+      {
+        "key": "silent",
+        "label": "静音通知",
+        "type": "switch",
+        "default": false,
+        "desc": "开启后弹出系统通知时不播放提示音"
+      },
+      {
+        "key": "group",
+        "label": "通知分组",
+        "type": "text",
+        "default": "ani-rss",
+        "placeholder": "ani-rss"
+      },
+      {
+        "key": "notifyUrl",
+        "label": "自定义回调地址",
+        "type": "text",
+        "placeholder": "留空自动读取 ani-rss-desktop 注入的环境变量"
+      },
+      {
+        "key": "token",
+        "label": "自定义鉴权令牌",
+        "type": "password",
+        "placeholder": "留空自动读取 ani-rss-desktop 注入的环境变量"
+      }
+    ]
+  }
+}

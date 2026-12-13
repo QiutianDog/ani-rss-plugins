@@ -20,6 +20,7 @@
         <module>ani-rss-plugin-gotify</module>
         <module>ani-rss-plugin-pushplus</module>
         <module>ani-rss-plugin-serverchan-max</module>
+        <module>ani-rss-plugin-desktop</module>
     </modules>
 
     <properties>

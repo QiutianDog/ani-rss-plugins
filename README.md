@@ -17,6 +17,7 @@
 | `ani-rss-plugin-pushplus` | `notification` | PushPlus（推送加）通知插件，支持多种模板、渠道与群组编码 | `ani-rss-plugin-pushplus.jar` |
 | `ani-rss-plugin-serverchan-max` | `notification` | Server酱 Max 通知插件，支持 `scx-uid-token` 自动路由、Markdown、封面与多标签 | `ani-rss-plugin-serverchan-max.jar` |
 | `ani-rss-plugin-plex` | `notification` | Plex 媒体库刷新通知插件，支持指定媒体库名称/ID、延迟刷新与强制刷新元数据 | `ani-rss-plugin-plex.jar` |
+| `ani-rss-plugin-desktop` | `notification` | `ani-rss-desktop` 系统原生通知插件，零配置自动连接桌面端，支持番剧封面与静音模式 | `ani-rss-plugin-desktop.jar` |
 
 ## 安装与使用
 

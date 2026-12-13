@@ -8,6 +8,7 @@
   "minVersion": "${project.version}",
   "type": "notification",
   "params": {
+    "template": false,
     "fields": [
       {
         "key": "host",
