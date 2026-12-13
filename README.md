@@ -7,7 +7,15 @@
 | 模块 | 类型 | 说明 | 产物文件名 |
 | :--- | :--- | :--- | :--- |
 | `ani-rss-plugin-gopeed` | `download` | [Gopeed（够快下载器）](https://gopeed.com) 下载器插件，支持 Basic Auth 与 `X-Api-Token` 鉴权 | `ani-rss-plugin-gopeed.jar` |
+| `ani-rss-plugin-deluge` | `download` | Deluge Web UI JSON-RPC 下载器插件，支持种子/磁力下载、删除、重命名与修改路径 | `ani-rss-plugin-deluge.jar` |
 | `ani-rss-plugin-feishu` | `notification` | 飞书自定义群机器人通知插件，支持普通文本与 HmacSHA256 签名校验 | `ani-rss-plugin-feishu.jar` |
+| `ani-rss-plugin-wecom` | `notification` | 企业微信群机器人通知插件，支持纯文本与 Markdown 消息 | `ani-rss-plugin-wecom.jar` |
+| `ani-rss-plugin-dingtalk` | `notification` | 钉钉自定义群机器人通知插件，支持纯文本、Markdown 与 HmacSHA256 加签 | `ani-rss-plugin-dingtalk.jar` |
+| `ani-rss-plugin-discord` | `notification` | Discord Webhook 通知插件，支持纯文本与带封面图的 Embed 富文本卡片 | `ani-rss-plugin-discord.jar` |
+| `ani-rss-plugin-ntfy` | `notification` | ntfy 推送通知插件，支持官方/自托管、Token/Basic 鉴权、优先级与标签 | `ani-rss-plugin-ntfy.jar` |
+| `ani-rss-plugin-gotify` | `notification` | Gotify 自托管推送通知插件，支持 App Token 鉴权与消息优先级 | `ani-rss-plugin-gotify.jar` |
+| `ani-rss-plugin-pushplus` | `notification` | PushPlus（推送加）通知插件，支持多种模板、渠道与群组编码 | `ani-rss-plugin-pushplus.jar` |
+| `ani-rss-plugin-serverchan-max` | `notification` | Server酱 Max 通知插件，支持 `scx-uid-token` 自动路由、Markdown、封面与多标签 | `ani-rss-plugin-serverchan-max.jar` |
 | `ani-rss-plugin-plex` | `notification` | Plex 媒体库刷新通知插件，支持指定媒体库名称/ID、延迟刷新与强制刷新元数据 | `ani-rss-plugin-plex.jar` |
 
 ## 安装与使用

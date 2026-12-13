@@ -1,0 +1,10 @@
+{
+  "name": "Deluge",
+  "description": "Deluge Web UI 下载器插件，基于 JSON-RPC 接口，支持种子/磁力下载、任务查询、删除、重命名、修改保存路径与 Label 标签。",
+  "owner": "wushuo894",
+  "repo": "ani-rss-plugin",
+  "version": "${plugin-version}",
+  "filename": "${project.artifactId}.jar",
+  "minVersion": "${project.version}",
+  "type": "download"
+}

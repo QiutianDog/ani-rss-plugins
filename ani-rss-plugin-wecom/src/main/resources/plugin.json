@@ -1,0 +1,44 @@
+{
+  "name": "企业微信机器人",
+  "description": "企业微信群机器人通知插件，支持普通文本与 Markdown 消息格式。",
+  "owner": "wushuo894",
+  "repo": "ani-rss-plugin",
+  "version": "${plugin-version}",
+  "filename": "${project.artifactId}.jar",
+  "minVersion": "${project.version}",
+  "type": "notification",
+  "params": {
+    "fields": [
+      {
+        "key": "webhook",
+        "label": "Webhook 地址",
+        "type": "text",
+        "required": true,
+        "placeholder": "https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=xxxx"
+      },
+      {
+        "key": "msgType",
+        "label": "消息格式",
+        "type": "select",
+        "default": "text",
+        "options": [
+          {
+            "label": "纯文本 (text)",
+            "value": "text"
+          },
+          {
+            "label": "Markdown",
+            "value": "markdown"
+          }
+        ]
+      },
+      {
+        "key": "title",
+        "label": "消息标题",
+        "type": "text",
+        "default": "ANI-RSS 通知",
+        "placeholder": "ANI-RSS 通知"
+      }
+    ]
+  }
+}

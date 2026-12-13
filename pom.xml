@@ -10,8 +10,16 @@
 
     <modules>
         <module>ani-rss-plugin-gopeed</module>
+        <module>ani-rss-plugin-deluge</module>
         <module>ani-rss-plugin-feishu</module>
         <module>ani-rss-plugin-plex</module>
+        <module>ani-rss-plugin-wecom</module>
+        <module>ani-rss-plugin-dingtalk</module>
+        <module>ani-rss-plugin-discord</module>
+        <module>ani-rss-plugin-ntfy</module>
+        <module>ani-rss-plugin-gotify</module>
+        <module>ani-rss-plugin-pushplus</module>
+        <module>ani-rss-plugin-serverchan-max</module>
     </modules>
 
     <properties>

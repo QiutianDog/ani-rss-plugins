@@ -1,0 +1,56 @@
+{
+  "name": "Discord",
+  "description": "Discord Webhook 通知插件，支持普通消息与带封面图的 Embed 富文本卡片。",
+  "owner": "wushuo894",
+  "repo": "ani-rss-plugin",
+  "version": "${plugin-version}",
+  "filename": "${project.artifactId}.jar",
+  "minVersion": "${project.version}",
+  "type": "notification",
+  "params": {
+    "fields": [
+      {
+        "key": "webhook",
+        "label": "Webhook 地址",
+        "type": "text",
+        "required": true,
+        "placeholder": "https://discord.com/api/webhooks/xxxx/yyyy"
+      },
+      {
+        "key": "username",
+        "label": "机器人昵称",
+        "type": "text",
+        "default": "ANI-RSS",
+        "placeholder": "ANI-RSS"
+      },
+      {
+        "key": "embed",
+        "label": "使用 Embed 卡片",
+        "type": "switch",
+        "default": true,
+        "desc": "开启后以富文本卡片发送，关闭则发送纯文本消息"
+      },
+      {
+        "key": "title",
+        "label": "卡片标题",
+        "type": "text",
+        "default": "ANI-RSS 通知",
+        "placeholder": "ANI-RSS 通知"
+      },
+      {
+        "key": "color",
+        "label": "卡片色值（Hex）",
+        "type": "text",
+        "default": "#5865F2",
+        "placeholder": "#5865F2"
+      },
+      {
+        "key": "withImage",
+        "label": "附带番剧封面",
+        "type": "switch",
+        "default": true,
+        "desc": "开启且存在外链封面地址时自动在卡片中展示封面缩略图"
+      }
+    ]
+  }
+}

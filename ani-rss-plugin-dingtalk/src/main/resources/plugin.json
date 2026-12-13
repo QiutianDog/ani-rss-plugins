@@ -1,0 +1,50 @@
+{
+  "name": "钉钉机器人",
+  "description": "钉钉自定义群机器人通知插件，支持纯文本、Markdown 与 HmacSHA256 加签校验。",
+  "owner": "wushuo894",
+  "repo": "ani-rss-plugin",
+  "version": "${plugin-version}",
+  "filename": "${project.artifactId}.jar",
+  "minVersion": "${project.version}",
+  "type": "notification",
+  "params": {
+    "fields": [
+      {
+        "key": "webhook",
+        "label": "Webhook 地址",
+        "type": "text",
+        "required": true,
+        "placeholder": "https://oapi.dingtalk.com/robot/send?access_token=xxxx"
+      },
+      {
+        "key": "secret",
+        "label": "加签密钥",
+        "type": "password",
+        "placeholder": "可选，若机器人开启加签安全设置请填写 SEC 开头的密钥"
+      },
+      {
+        "key": "msgType",
+        "label": "消息格式",
+        "type": "select",
+        "default": "text",
+        "options": [
+          {
+            "label": "纯文本 (text)",
+            "value": "text"
+          },
+          {
+            "label": "Markdown",
+            "value": "markdown"
+          }
+        ]
+      },
+      {
+        "key": "title",
+        "label": "消息标题",
+        "type": "text",
+        "default": "ANI-RSS 通知",
+        "placeholder": "ANI-RSS 通知"
+      }
+    ]
+  }
+}

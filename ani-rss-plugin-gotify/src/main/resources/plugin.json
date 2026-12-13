@@ -1,0 +1,44 @@
+{
+  "name": "Gotify",
+  "description": "Gotify 自托管推送通知插件，支持 App Token 鉴权、自定义标题与消息优先级。",
+  "owner": "wushuo894",
+  "repo": "ani-rss-plugin",
+  "version": "${plugin-version}",
+  "filename": "${project.artifactId}.jar",
+  "minVersion": "${project.version}",
+  "type": "notification",
+  "params": {
+    "fields": [
+      {
+        "key": "host",
+        "label": "Gotify 地址",
+        "type": "text",
+        "required": true,
+        "placeholder": "http://127.0.0.1:8080"
+      },
+      {
+        "key": "token",
+        "label": "App Token",
+        "type": "password",
+        "required": true,
+        "placeholder": "请输入 Gotify Application Token"
+      },
+      {
+        "key": "title",
+        "label": "消息标题",
+        "type": "text",
+        "default": "ANI-RSS 通知",
+        "placeholder": "ANI-RSS 通知"
+      },
+      {
+        "key": "priority",
+        "label": "优先级",
+        "type": "number",
+        "default": 5,
+        "min": 0,
+        "max": 10,
+        "desc": "取值范围 0~10，数值越高提醒级别越高"
+      }
+    ]
+  }
+}

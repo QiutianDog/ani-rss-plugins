@@ -1,0 +1,69 @@
+{
+  "name": "ntfy",
+  "description": "ntfy 推送通知插件，支持官方与自托管服务、Access Token / Basic Auth 鉴权、优先级与标签。",
+  "owner": "wushuo894",
+  "repo": "ani-rss-plugin",
+  "version": "${plugin-version}",
+  "filename": "${project.artifactId}.jar",
+  "minVersion": "${project.version}",
+  "type": "notification",
+  "params": {
+    "fields": [
+      {
+        "key": "host",
+        "label": "服务地址",
+        "type": "text",
+        "required": true,
+        "default": "https://ntfy.sh",
+        "placeholder": "https://ntfy.sh"
+      },
+      {
+        "key": "topic",
+        "label": "主题 Topic",
+        "type": "text",
+        "required": true,
+        "placeholder": "ani-rss-notify"
+      },
+      {
+        "key": "token",
+        "label": "访问令牌 Token",
+        "type": "password",
+        "placeholder": "可选，填写后使用 Bearer Token 鉴权"
+      },
+      {
+        "key": "username",
+        "label": "用户名",
+        "type": "text",
+        "placeholder": "可选，Basic Auth 用户名（未填 Token 时生效）"
+      },
+      {
+        "key": "password",
+        "label": "密码",
+        "type": "password",
+        "placeholder": "可选，Basic Auth 密码"
+      },
+      {
+        "key": "title",
+        "label": "消息标题",
+        "type": "text",
+        "default": "ANI-RSS 通知",
+        "placeholder": "ANI-RSS 通知"
+      },
+      {
+        "key": "priority",
+        "label": "优先级",
+        "type": "number",
+        "default": 3,
+        "min": 1,
+        "max": 5,
+        "desc": "1 最低 · 3 默认 · 5 紧急"
+      },
+      {
+        "key": "tags",
+        "label": "标签 Tags",
+        "type": "text",
+        "placeholder": "可选，逗号分隔（如：tv,sparkles）"
+      }
+    ]
+  }
+}

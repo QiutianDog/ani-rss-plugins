@@ -1,0 +1,48 @@
+{
+  "name": "ServerChan Max",
+  "description": "Server酱 Max 通知插件，支持 scx-uid-token 自动路由、Markdown 正文、番剧封面与多标签。",
+  "owner": "wushuo894",
+  "repo": "ani-rss-plugin",
+  "version": "${plugin-version}",
+  "filename": "${project.artifactId}.jar",
+  "minVersion": "${project.version}",
+  "type": "notification",
+  "params": {
+    "fields": [
+      {
+        "key": "sendKey",
+        "label": "SendKey",
+        "type": "password",
+        "required": true,
+        "placeholder": "scx-<uid>-<token>",
+        "desc": "以 scx- 开头且区分大小写，将自动解析 uid 并路由至 https://<uid>.max.ft07.com/v1/send"
+      },
+      {
+        "key": "apiUrl",
+        "label": "自定义接口地址",
+        "type": "text",
+        "placeholder": "可选，留空自动从 SendKey 推导"
+      },
+      {
+        "key": "title",
+        "label": "消息标题",
+        "type": "text",
+        "placeholder": "留空默认使用番剧标题或 ANI-RSS 通知"
+      },
+      {
+        "key": "tags",
+        "label": "标签 Tags",
+        "type": "text",
+        "default": "ani-rss",
+        "placeholder": "多个标签用 | 或 , 分隔（如：ani-rss|追番）"
+      },
+      {
+        "key": "withImage",
+        "label": "附带番剧封面",
+        "type": "switch",
+        "default": true,
+        "desc": "开启后在 Markdown 正文末尾追加番剧封面图"
+      }
+    ]
+  }
+}

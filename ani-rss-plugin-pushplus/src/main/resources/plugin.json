@@ -1,0 +1,78 @@
+{
+  "name": "PushPlus",
+  "description": "PushPlus（推送加）微信消息通知插件，支持多种消息模板、推送渠道与群组编码。",
+  "owner": "wushuo894",
+  "repo": "ani-rss-plugin",
+  "version": "${plugin-version}",
+  "filename": "${project.artifactId}.jar",
+  "minVersion": "${project.version}",
+  "type": "notification",
+  "params": {
+    "fields": [
+      {
+        "key": "token",
+        "label": "Token",
+        "type": "password",
+        "required": true,
+        "placeholder": "请输入 PushPlus 用户 Token"
+      },
+      {
+        "key": "title",
+        "label": "消息标题",
+        "type": "text",
+        "default": "ANI-RSS 通知",
+        "placeholder": "ANI-RSS 通知"
+      },
+      {
+        "key": "template",
+        "label": "消息模板",
+        "type": "select",
+        "default": "txt",
+        "options": [
+          {
+            "label": "纯文本 (txt)",
+            "value": "txt"
+          },
+          {
+            "label": "Markdown",
+            "value": "markdown"
+          },
+          {
+            "label": "HTML",
+            "value": "html"
+          }
+        ]
+      },
+      {
+        "key": "channel",
+        "label": "发送渠道",
+        "type": "select",
+        "default": "wechat",
+        "options": [
+          {
+            "label": "微信公众号 (wechat)",
+            "value": "wechat"
+          },
+          {
+            "label": "企业微信应用 (cp)",
+            "value": "cp"
+          },
+          {
+            "label": "第三方 Webhook (webhook)",
+            "value": "webhook"
+          },
+          {
+            "label": "邮件 (mail)",
+            "value": "mail"
+          }
+        ]
+      },
+      {
+        "key": "topic",
+        "label": "群组编码",
+        "type": "text",
+        "placeholder": "可选，不填则仅发送给当前 Token 对应用户"
+      }
+    ]
+  }
+}
