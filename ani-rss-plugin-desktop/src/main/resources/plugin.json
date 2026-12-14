@@ -3,7 +3,7 @@
   "description": "通过 ani-rss-desktop 弹出 macOS / Windows / Linux 原生系统通知，零配置自动连接桌面端，支持附带番剧封面与静音模式。",
   "owner": "wushuo894",
   "repo": "ani-rss-plugin",
-  "version": "${plugin-version}",
+  "version": "${plugin.version}",
   "filename": "${project.artifactId}.jar",
   "minVersion": "${minVersion}",
   "type": "notification",

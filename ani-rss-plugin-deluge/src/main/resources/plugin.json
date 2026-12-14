@@ -3,8 +3,27 @@
   "description": "Deluge Web UI 下载器插件，基于 JSON-RPC 接口，支持种子/磁力下载、任务查询、删除、重命名、修改保存路径与 Label 标签。",
   "owner": "wushuo894",
   "repo": "ani-rss-plugin",
-  "version": "${plugin-version}",
+  "version": "${plugin.version}",
   "filename": "${project.artifactId}.jar",
   "minVersion": "${minVersion}",
-  "type": "download"
+  "type": "download",
+  "params": {
+    "fields": [
+      {
+        "key": "deluge-host",
+        "label": "Web UI 地址",
+        "type": "text",
+        "required": true,
+        "placeholder": "http://127.0.0.1:8112",
+        "desc": "Deluge Web UI 地址（自动拼接 /json）"
+      },
+      {
+        "key": "deluge-password",
+        "label": "Web UI 密码",
+        "type": "password",
+        "placeholder": "deluge",
+        "desc": "Deluge Web UI 登录密码"
+      }
+    ]
+  }
 }

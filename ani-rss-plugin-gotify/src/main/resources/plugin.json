@@ -3,7 +3,7 @@
   "description": "Gotify 自托管推送通知插件，支持 App Token 鉴权、自定义标题与消息优先级。",
   "owner": "wushuo894",
   "repo": "ani-rss-plugin",
-  "version": "${plugin-version}",
+  "version": "${plugin.version}",
   "filename": "${project.artifactId}.jar",
   "minVersion": "${minVersion}",
   "type": "notification",

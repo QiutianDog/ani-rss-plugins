@@ -5,7 +5,7 @@
 
     <groupId>ani.rss</groupId>
     <artifactId>ani-rss-plugin</artifactId>
-    <version>4.0.0</version>
+    <version>1.0.0</version>
     <packaging>pom</packaging>
 
     <modules>
@@ -24,6 +24,7 @@
     </modules>
 
     <properties>
+        <ani-rss.version>4.0.3</ani-rss.version>
         <minVersion>4.0.0</minVersion>
         <java.version>25</java.version>
         <maven.compiler.source>${java.version}</maven.compiler.source>
@@ -37,7 +38,7 @@
         <dependency>
             <groupId>ani.rss</groupId>
             <artifactId>ani-rss-application</artifactId>
-            <version>${project.version}</version>
+            <version>${ani-rss.version}</version>
             <classifier>lib</classifier>
             <scope>provided</scope>
         </dependency>

@@ -52,12 +52,12 @@ public class Deluge implements BaseDownload {
 
     @Override
     public Boolean login(Boolean test, Config config) {
-        String host = config.getDownloadToolHost();
+        String host = getParam(config, "deluge-host");
         if (StrUtil.isBlank(host)) {
             log.warn("Deluge 未配置地址");
             return false;
         }
-        String password = StrUtil.blankToDefault(config.getDownloadToolPassword(), "");
+        String password = getParam(config, "deluge-password");
         try {
             Map<String, Object> payload = new LinkedHashMap<>();
             payload.put("id", RPC_ID.getAndIncrement());
@@ -306,7 +306,7 @@ public class Deluge implements BaseDownload {
         payload.put("method", method);
         payload.put("params", params);
 
-        HttpRequest req = HttpReq.post(rpcUrl(config.getDownloadToolHost()))
+        HttpRequest req = HttpReq.post(rpcUrl(getParam(config, "deluge-host")))
                 .body(GsonStatic.toJson(payload));
         if (StrUtil.isNotBlank(sessionCookie)) {
             req.header("Cookie", sessionCookie);
@@ -382,6 +382,21 @@ public class Deluge implements BaseDownload {
     private String rpcUrl(String host) {
         String base = StrUtil.removeSuffix(host.trim(), "/");
         return base.endsWith("/json") ? base : base + "/json";
+    }
+
+    /**
+     * 从下载插件自定义参数中读取字符串配置
+     */
+    private String getParam(Config config, String key) {
+        if (Objects.isNull(config)) {
+            return "";
+        }
+        Map<String, Object> params = config.getDownloadPluginParams();
+        if (Objects.isNull(params)) {
+            return "";
+        }
+        Object value = params.get(key);
+        return Objects.isNull(value) ? "" : value.toString().trim();
     }
 
     private String getStr(JsonObject obj, String key) {

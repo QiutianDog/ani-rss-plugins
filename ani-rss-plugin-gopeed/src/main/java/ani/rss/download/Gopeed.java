@@ -22,6 +22,7 @@ import java.io.File;
 import java.lang.reflect.Type;
 import java.util.Collections;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
 
@@ -41,7 +42,7 @@ public class Gopeed implements BaseDownload {
 
     @Override
     public Boolean login(Boolean test, Config config) {
-        String host = config.getDownloadToolHost();
+        String host = getParam(config, "gopeed-host");
         if (StrUtil.isBlank(host)) {
             log.warn("Gopeed 未配置地址");
             return false;
@@ -62,7 +63,7 @@ public class Gopeed implements BaseDownload {
     @Override
     public List<TorrentsInfo> getTorrentsInfos() {
         Config config = ConfigUtil.CONFIG;
-        String host = config.getDownloadToolHost();
+        String host = getParam(config, "gopeed-host");
         try {
             GopeedResult<List<GopeedTask>> res = applyAuth(HttpReq.get(apiUrl(host, "/api/v1/tasks")), config)
                     .thenFunction(r -> {
@@ -86,7 +87,7 @@ public class Gopeed implements BaseDownload {
     @Override
     public Boolean download(Ani ani, Item item, String savePath, File torrentFile) {
         Config config = ConfigUtil.CONFIG;
-        String host = config.getDownloadToolHost();
+        String host = getParam(config, "gopeed-host");
         try {
             // 复用主程序工具将 .torrent / .txt 统一转为磁力链接
             String magnet = TorrentUtil.getMagnet(torrentFile);
@@ -110,7 +111,7 @@ public class Gopeed implements BaseDownload {
     @Override
     public Boolean delete(TorrentsInfo torrentsInfo, Boolean deleteFiles) {
         Config config = ConfigUtil.CONFIG;
-        String host = config.getDownloadToolHost();
+        String host = getParam(config, "gopeed-host");
         String id = StrUtil.blankToDefault(torrentsInfo.getId(), torrentsInfo.getHash());
         if (StrUtil.isBlank(id)) {
             return false;
@@ -155,14 +156,29 @@ public class Gopeed implements BaseDownload {
      * 兼容 Gopeed Basic Auth（用户名+密码）与 API Token（仅填密码字段）两种鉴权方式
      */
     private HttpRequest applyAuth(HttpRequest request, Config config) {
-        String username = config.getDownloadToolUsername();
-        String password = config.getDownloadToolPassword();
+        String username = getParam(config, "gopeed-username");
+        String password = getParam(config, "gopeed-password");
         if (StrUtil.isNotBlank(username) && StrUtil.isNotBlank(password)) {
             request.basicAuth(username, password);
         } else if (StrUtil.isNotBlank(password)) {
             request.header("X-Api-Token", password);
         }
         return request;
+    }
+
+    /**
+     * 从下载插件自定义参数中读取字符串配置
+     */
+    private String getParam(Config config, String key) {
+        if (Objects.isNull(config)) {
+            return "";
+        }
+        Map<String, Object> params = config.getDownloadPluginParams();
+        if (Objects.isNull(params)) {
+            return "";
+        }
+        Object value = params.get(key);
+        return Objects.isNull(value) ? "" : value.toString().trim();
     }
 
     private String apiUrl(String host, String path) {

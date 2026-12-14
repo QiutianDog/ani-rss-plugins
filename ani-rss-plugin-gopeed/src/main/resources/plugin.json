@@ -3,8 +3,33 @@
   "description": "Gopeed（够快下载器）下载器插件",
   "owner": "wushuo894",
   "repo": "ani-rss-plugin",
-  "version": "${plugin-version}",
+  "version": "${plugin.version}",
   "filename": "${project.artifactId}.jar",
   "minVersion": "${minVersion}",
-  "type": "download"
+  "type": "download",
+  "params": {
+    "fields": [
+      {
+        "key": "gopeed-host",
+        "label": "访问地址",
+        "type": "text",
+        "required": true,
+        "placeholder": "http://127.0.0.1:9999",
+        "desc": "Gopeed HTTP API 地址"
+      },
+      {
+        "key": "gopeed-username",
+        "label": "用户名",
+        "type": "text",
+        "placeholder": "留空则不使用 Basic Auth"
+      },
+      {
+        "key": "gopeed-password",
+        "label": "密码 / API Token",
+        "type": "password",
+        "placeholder": "Basic Auth 密码或 X-Api-Token",
+        "desc": "同时填写用户名时使用 Basic Auth，仅填此项时使用 X-Api-Token 鉴权"
+      }
+    ]
+  }
 }

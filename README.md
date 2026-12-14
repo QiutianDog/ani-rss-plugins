@@ -4,20 +4,20 @@
 
 ## 模块列表
 
-| 模块 | 类型 | 说明 | 产物文件名 |
-| :--- | :--- | :--- | :--- |
-| `ani-rss-plugin-gopeed` | `download` | [Gopeed（够快下载器）](https://gopeed.com) 下载器插件，支持 Basic Auth 与 `X-Api-Token` 鉴权 | `ani-rss-plugin-gopeed.jar` |
-| `ani-rss-plugin-deluge` | `download` | Deluge Web UI JSON-RPC 下载器插件，支持种子/磁力下载、删除、重命名与修改路径 | `ani-rss-plugin-deluge.jar` |
-| `ani-rss-plugin-feishu` | `notification` | 飞书自定义群机器人通知插件，支持普通文本与 HmacSHA256 签名校验 | `ani-rss-plugin-feishu.jar` |
-| `ani-rss-plugin-wecom` | `notification` | 企业微信群机器人通知插件，支持纯文本与 Markdown 消息 | `ani-rss-plugin-wecom.jar` |
-| `ani-rss-plugin-dingtalk` | `notification` | 钉钉自定义群机器人通知插件，支持纯文本、Markdown 与 HmacSHA256 加签 | `ani-rss-plugin-dingtalk.jar` |
-| `ani-rss-plugin-discord` | `notification` | Discord Webhook 通知插件，支持纯文本与带封面图的 Embed 富文本卡片 | `ani-rss-plugin-discord.jar` |
-| `ani-rss-plugin-ntfy` | `notification` | ntfy 推送通知插件，支持官方/自托管、Token/Basic 鉴权、优先级与标签 | `ani-rss-plugin-ntfy.jar` |
-| `ani-rss-plugin-gotify` | `notification` | Gotify 自托管推送通知插件，支持 App Token 鉴权与消息优先级 | `ani-rss-plugin-gotify.jar` |
-| `ani-rss-plugin-pushplus` | `notification` | PushPlus（推送加）通知插件，支持多种模板、渠道与群组编码 | `ani-rss-plugin-pushplus.jar` |
-| `ani-rss-plugin-serverchan-max` | `notification` | Server酱 Max 通知插件，支持 `scx-uid-token` 自动路由、Markdown、封面与多标签 | `ani-rss-plugin-serverchan-max.jar` |
-| `ani-rss-plugin-plex` | `notification` | Plex 媒体库刷新通知插件，支持指定媒体库名称/ID、延迟刷新与强制刷新元数据 | `ani-rss-plugin-plex.jar` |
-| `ani-rss-plugin-desktop` | `notification` | `ani-rss-desktop` 系统原生通知插件，零配置自动连接桌面端，支持番剧封面与静音模式 | `ani-rss-plugin-desktop.jar` |
+| 模块                            | 类型           | 说明                                                                                         | 产物文件名                          |
+|:--------------------------------|:---------------|:---------------------------------------------------------------------------------------------|:------------------------------------|
+| `ani-rss-plugin-gopeed`         | `download`     | [Gopeed（够快下载器）](https://gopeed.com) 下载器插件，支持 Basic Auth 与 `X-Api-Token` 鉴权 | `ani-rss-plugin-gopeed.jar`         |
+| `ani-rss-plugin-deluge`         | `download`     | Deluge Web UI JSON-RPC 下载器插件，支持种子/磁力下载、删除、重命名与修改路径                 | `ani-rss-plugin-deluge.jar`         |
+| `ani-rss-plugin-feishu`         | `notification` | 飞书自定义群机器人通知插件，支持普通文本与 HmacSHA256 签名校验                               | `ani-rss-plugin-feishu.jar`         |
+| `ani-rss-plugin-wecom`          | `notification` | 企业微信群机器人通知插件，支持纯文本与 Markdown 消息                                         | `ani-rss-plugin-wecom.jar`          |
+| `ani-rss-plugin-dingtalk`       | `notification` | 钉钉自定义群机器人通知插件，支持纯文本、Markdown 与 HmacSHA256 加签                          | `ani-rss-plugin-dingtalk.jar`       |
+| `ani-rss-plugin-discord`        | `notification` | Discord Webhook 通知插件，支持纯文本与带封面图的 Embed 富文本卡片                            | `ani-rss-plugin-discord.jar`        |
+| `ani-rss-plugin-ntfy`           | `notification` | ntfy 推送通知插件，支持官方/自托管、Token/Basic 鉴权、优先级与标签                           | `ani-rss-plugin-ntfy.jar`           |
+| `ani-rss-plugin-gotify`         | `notification` | Gotify 自托管推送通知插件，支持 App Token 鉴权与消息优先级                                   | `ani-rss-plugin-gotify.jar`         |
+| `ani-rss-plugin-pushplus`       | `notification` | PushPlus（推送加）通知插件，支持多种模板、渠道与群组编码                                     | `ani-rss-plugin-pushplus.jar`       |
+| `ani-rss-plugin-serverchan-max` | `notification` | Server酱 Max 通知插件，支持 `scx-uid-token` 自动路由、Markdown、封面与多标签                 | `ani-rss-plugin-serverchan-max.jar` |
+| `ani-rss-plugin-plex`           | `notification` | Plex 媒体库刷新通知插件，支持指定媒体库名称/ID、延迟刷新与强制刷新元数据                     | `ani-rss-plugin-plex.jar`           |
+| `ani-rss-plugin-desktop`        | `notification` | `ani-rss-desktop` 系统原生通知插件，零配置自动连接桌面端，支持番剧封面与静音模式             | `ani-rss-plugin-desktop.jar`        |
 
 ## 安装与使用
 
@@ -55,7 +55,8 @@ mvn clean package
 
 ## `plugin.json` 清单规范
 
-每个插件 JAR 根目录（`src/main/resources/plugin.json`）应包含 `plugin.json`，用于声明插件元信息、类型、GitHub Release 更新源、最低 `ani-rss` 版本限制以及扩展参数：
+每个插件 JAR 根目录（`src/main/resources/plugin.json`）应包含 `plugin.json`，用于声明插件元信息、类型、GitHub Release 更新源、最低
+`ani-rss` 版本限制以及扩展参数：
 
 ```json
 {
@@ -63,40 +64,40 @@ mvn clean package
   "description": "Gopeed（够快下载器）下载器插件",
   "owner": "wushuo894",
   "repo": "ani-rss-plugin",
-  "version": "${plugin-version}",
+  "version": "${plugin.version}",
   "filename": "${project.artifactId}.jar",
   "minVersion": "${minVersion}",
   "type": "download"
 }
 ```
 
-| 字段 | 必填 | 说明 |
-| :--- | :---: | :--- |
-| `name` | 是 | 插件名称 |
-| `description` | 是 | 插件简介 |
-| `owner` | 是 | GitHub 仓库所有者 |
-| `repo` | 是 | GitHub 仓库名 |
-| `version` | 是 | 插件自身版本号（如 `1.0.0`，通过子模块 `<plugin-version>` 属性注入） |
-| `filename` | 是 | GitHub Release 附件中对应的 JAR 文件名（需与发布附件完全一致） |
-| `minVersion` | 是 | 要求的最低 `ani-rss` 版本（通过父工程 `${project.version}` 注入），低于该版本时主程序将自动跳过加载 |
-| `type` | 是 | 插件类型：`download`（下载器）、`notification`（通知）、`webui`（WebUI） |
-| `params` | 否 | 插件扩展参数对象（如通知插件通过 `params.fields` 声明前端配置表单） |
+| 字段          | 必填 | 说明                                                                                                |
+|:--------------|:----:|:----------------------------------------------------------------------------------------------------|
+| `name`        |  是  | 插件名称                                                                                            |
+| `description` |  是  | 插件简介                                                                                            |
+| `owner`       |  是  | GitHub 仓库所有者                                                                                   |
+| `repo`        |  是  | GitHub 仓库名                                                                                       |
+| `version`     |  是  | 插件自身版本号（如 `1.0.0`，通过子模块 `<plugin.version>` 属性注入）                                |
+| `filename`    |  是  | GitHub Release 附件中对应的 JAR 文件名（需与发布附件完全一致）                                      |
+| `minVersion`  |  是  | 要求的最低 `ani-rss` 版本（通过父工程 `${project.version}` 注入），低于该版本时主程序将自动跳过加载 |
+| `type`        |  是  | 插件类型：`download`（下载器）、`notification`（通知）、`webui`（WebUI）                            |
+| `params`      |  否  | 插件扩展参数对象（如通知插件通过 `params.fields` 声明前端配置表单）                                 |
 
 ## 开发新插件
 
 ### 公共步骤
 
 1. 在 `ani-rss-plugin/pom.xml` 的 `<modules>` 中新增子模块目录。
-2. 子模块 `pom.xml` 继承父工程并声明独立的 `<plugin-version>`：
+2. 子模块 `pom.xml` 继承父工程并声明独立的 `<plugin.version>`：
    ```xml
    <parent>
        <groupId>ani.rss</groupId>
        <artifactId>ani-rss-plugin</artifactId>
-       <version>4.0.0</version>
+       <version>1.0.0</version>
    </parent>
 
    <properties>
-       <plugin-version>1.0.0</plugin-version>
+       <plugin.version>1.0.0</plugin.version>
    </properties>
 
    <artifactId>ani-rss-plugin-xxx</artifactId>
@@ -114,7 +115,8 @@ mvn clean package
 通知插件无需编写任何前端代码，主程序会根据 `plugin.json` 中的 `params.fields` 自动渲染配置表单：
 
 1. 在 `ani.rss.notification` 包下新建通知类，实现 `BaseNotification` 接口并标注 `@Component`。
-2. 在 `send(NotificationConfig, Ani, String, NotificationStatusEnum)` 中通过 `notificationConfig.getPluginParams()` 读取用户填写的表单参数。
+2. 在 `send(NotificationConfig, Ani, String, NotificationStatusEnum)` 中通过 `notificationConfig.getPluginParams()`
+   读取用户填写的表单参数。
 3. 在 `plugin.json` 中设置 `"type": "notification"`，并在 `params.fields` 中声明表单项：
    ```json
    {
@@ -122,7 +124,7 @@ mvn clean package
      "description": "飞书自定义群机器人通知插件，支持普通文本与签名校验。",
      "owner": "wushuo894",
      "repo": "ani-rss-plugin",
-     "version": "${plugin-version}",
+     "version": "${plugin.version}",
      "filename": "${project.artifactId}.jar",
      "minVersion": "${minVersion}",
      "type": "notification",
@@ -155,20 +157,22 @@ mvn clean package
 
 `params.fields` 单项支持的字段属性：
 
-| 属性 | 说明 |
-| :--- | :--- |
-| `key` | 参数键名，对应 `notificationConfig.getPluginParams()` 中的 key |
-| `label` | 表单显示标签（缺省时使用 `key`） |
-| `type` | 控件类型，支持 `text`、`password`、`textarea`、`number`、`switch`、`select`（默认 `text`） |
-| `required` | 是否必填（布尔值） |
-| `default` | 默认值，新增配置或切换插件时自动填充 |
-| `placeholder` | 输入框占位提示 |
-| `desc` | 字段下方辅助说明文案 |
-| `min` / `max` | `number` 类型的最小 / 最大值 |
-| `options` | `select` 类型的选项数组，支持字符串或 `{ "label": "...", "value": "..." }` 对象 |
+| 属性          | 说明                                                                                       |
+|:--------------|:-------------------------------------------------------------------------------------------|
+| `key`         | 参数键名，对应 `notificationConfig.getPluginParams()` 中的 key                             |
+| `label`       | 表单显示标签（缺省时使用 `key`）                                                           |
+| `type`        | 控件类型，支持 `text`、`password`、`textarea`、`number`、`switch`、`select`（默认 `text`） |
+| `required`    | 是否必填（布尔值）                                                                         |
+| `default`     | 默认值，新增配置或切换插件时自动填充                                                       |
+| `placeholder` | 输入框占位提示                                                                             |
+| `desc`        | 字段下方辅助说明文案                                                                       |
+| `min` / `max` | `number` 类型的最小 / 最大值                                                               |
+| `options`     | `select` 类型的选项数组，支持字符串或 `{ "label": "...", "value": "..." }` 对象            |
 
 ### 开发 WebUI 插件（`type: "webui"`）
 
-1. 将构建好的前端静态资源（含 `index.html` 与 `assets/`）放到插件 JAR 的 `META-INF/resources/` 目录（注意对该目录关闭 Maven 资源过滤 `<filtering>false</filtering>`，避免破坏二进制或 JS 文件）。
+1. 将构建好的前端静态资源（含 `index.html` 与 `assets/`）放到插件 JAR 的 `META-INF/resources/` 目录（注意对该目录关闭 Maven
+   资源过滤 `<filtering>false</filtering>`，避免破坏二进制或 JS 文件）。
 2. 在 JAR 根目录放置 `plugin.json` 并设置 `"type": "webui"`。
-3. 同一时间仅允许安装一个 WebUI 插件，在插件市场安装或上传新的 WebUI 插件时会自动移除旧的 WebUI 插件；卸载并重启即可恢复默认内置 WebUI。
+3. 同一时间仅允许安装一个 WebUI 插件，在插件市场安装或上传新的 WebUI 插件时会自动移除旧的 WebUI 插件；卸载并重启即可恢复默认内置
+   WebUI。
