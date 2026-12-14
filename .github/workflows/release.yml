@@ -20,8 +20,6 @@ jobs:
       - name: Build
         run: |
           version=$(mvn help:evaluate -Dexpression=project.version -q -DforceStdout)
-          echo "version=v$version" >> $GITHUB_ENV
-
           git clone --depth 1 --branch "v$version" https://github.com/wushuo894/ani-rss.git _ani-rss \
             || git clone --depth 1 --branch test https://github.com/wushuo894/ani-rss.git _ani-rss
           mvn -B install -DskipTests -Dskip.installnodeandpnpm=true -Dskip.pnpm=true -f _ani-rss/pom.xml
@@ -29,11 +27,26 @@ jobs:
 
           mvn -B clean package
       - name: Release
-        uses: softprops/action-gh-release@v3
-        with:
-          name: ${{ env.version }}
-          tag_name: ${{ env.version }}
-          generate_release_notes: true
-          token: ${{ secrets.GITHUB_TOKEN }}
-          files: |
-            ./dist/*.jar
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          declare -A groups
+          for jar in ./dist/*.jar; do
+            ver=$(unzip -p "$jar" plugin.json | jq -r '.version // empty')
+            if [ -z "$ver" ]; then
+              echo "跳过缺少 version 的插件: $jar"
+              continue
+            fi
+            groups["$ver"]+="$jar "
+          done
+
+          for ver in "${!groups[@]}"; do
+            tag="v$ver"
+            # shellcheck disable=SC2206
+            files=(${groups[$ver]})
+            if gh release view "$tag" >/dev/null 2>&1; then
+              gh release upload "$tag" "${files[@]}" --clobber
+            else
+              gh release create "$tag" "${files[@]}" --title "$tag" --generate-notes
+            fi
+          done
