@@ -65,7 +65,7 @@ mvn clean package
   "repo": "ani-rss-plugin",
   "version": "${plugin-version}",
   "filename": "${project.artifactId}.jar",
-  "minVersion": "${project.version}",
+  "minVersion": "${minVersion}",
   "type": "download"
 }
 ```
@@ -124,7 +124,7 @@ mvn clean package
      "repo": "ani-rss-plugin",
      "version": "${plugin-version}",
      "filename": "${project.artifactId}.jar",
-     "minVersion": "${project.version}",
+     "minVersion": "${minVersion}",
      "type": "notification",
      "params": {
        "fields": [

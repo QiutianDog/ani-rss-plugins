@@ -24,6 +24,7 @@
     </modules>
 
     <properties>
+        <minVersion>4.0.0</minVersion>
         <java.version>25</java.version>
         <maven.compiler.source>${java.version}</maven.compiler.source>
         <maven.compiler.target>${java.version}</maven.compiler.target>
