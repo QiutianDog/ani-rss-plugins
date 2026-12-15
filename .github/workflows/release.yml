@@ -19,8 +19,8 @@ jobs:
           cache: maven
       - name: Build
         run: |
-          version=$(mvn help:evaluate -Dexpression=project.version -q -DforceStdout)
-          git clone --depth 1 --branch "v$version" https://github.com/wushuo894/ani-rss.git _ani-rss \
+          ani_rss_version=$(mvn help:evaluate -Dexpression=ani-rss.version -q -DforceStdout)
+          git clone --depth 1 --branch "v$ani_rss_version" https://github.com/wushuo894/ani-rss.git _ani-rss \
             || git clone --depth 1 --branch test https://github.com/wushuo894/ani-rss.git _ani-rss
           mvn -B install -DskipTests -Dskip.installnodeandpnpm=true -Dskip.pnpm=true -f _ani-rss/pom.xml
           rm -rf _ani-rss
