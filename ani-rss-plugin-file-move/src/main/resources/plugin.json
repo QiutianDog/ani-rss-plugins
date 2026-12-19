@@ -1,0 +1,42 @@
+{
+  "name": "文件移动",
+  "description": "下载完成后移动或复制文件，支持剧场版路径和删除目标位置的旧同集文件。",
+  "owner": "wushuo894",
+  "repo": "ani-rss-plugin",
+  "version": "${plugin.version}",
+  "filename": "${project.artifactId}.jar",
+  "minVersion": "${minVersion}",
+  "type": "notification",
+  "params": {
+    "template": false,
+    "fields": [
+      {
+        "key": "fileMoveTargetPath",
+        "label": "目标位置",
+        "type": "text",
+        "required": true,
+        "default": "/CD2/115/Media/番剧/${title}/Season ${season}"
+      },
+      {
+        "key": "fileMoveOvaTargetPath",
+        "label": "目标位置（剧场版）",
+        "type": "text",
+        "required": true,
+        "default": "/CD2/115/Media/剧场版/${title}"
+      },
+      {
+        "key": "fileMoveCopyMode",
+        "label": "复制模式",
+        "type": "switch",
+        "default": false,
+        "desc": "开启后保留源文件。"
+      },
+      {
+        "key": "fileMoveDeleteOldEpisode",
+        "label": "删除旧的同集文件",
+        "type": "switch",
+        "default": false
+      }
+    ]
+  }
+}

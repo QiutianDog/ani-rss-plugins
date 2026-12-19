@@ -21,6 +21,9 @@
         <module>ani-rss-plugin-pushplus</module>
         <module>ani-rss-plugin-serverchan-max</module>
         <module>ani-rss-plugin-desktop</module>
+        <module>ani-rss-plugin-shell</module>
+        <module>ani-rss-plugin-file-move</module>
+        <module>ani-rss-plugin-openlist-upload</module>
     </modules>
 
     <properties>

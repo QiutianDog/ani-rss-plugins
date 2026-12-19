@@ -1,0 +1,29 @@
+{
+  "name": "执行外部程序",
+  "description": "在通知触发时执行本地命令，支持通知模板变量和进程运行时限。",
+  "owner": "wushuo894",
+  "repo": "ani-rss-plugin",
+  "version": "${plugin.version}",
+  "filename": "${project.artifactId}.jar",
+  "minVersion": "${minVersion}",
+  "type": "notification",
+  "params": {
+    "template": false,
+    "fields": [
+      {
+        "key": "shellCommand",
+        "label": "Shell",
+        "type": "textarea",
+        "required": true,
+        "desc": "支持通知模板变量。点击测试会实际执行命令。"
+      },
+      {
+        "key": "shellTimeoutSeconds",
+        "label": "存活限制（秒）",
+        "type": "number",
+        "default": 10,
+        "min": 1
+      }
+    ]
+  }
+}
