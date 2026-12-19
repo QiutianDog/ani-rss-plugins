@@ -1,0 +1,29 @@
+{
+  "name": "硬链接入库",
+  "description": "下载完成后将订阅的视频和字幕硬链接到媒体库，保留原下载文件以便继续做种。",
+  "owner": "wushuo894",
+  "repo": "ani-rss-plugin",
+  "version": "${plugin.version}",
+  "filename": "${project.artifactId}.jar",
+  "minVersion": "${minVersion}",
+  "type": "notification",
+  "params": {
+    "template": false,
+    "fields": [
+      {
+        "key": "hardLinkTargetPath",
+        "label": "番剧入库位置",
+        "type": "text",
+        "placeholder": "/data/media/番剧/${title}/Season ${season}",
+        "desc": "支持下载位置模板变量，目标位置与下载目录须支持相互创建硬链接。"
+      },
+      {
+        "key": "hardLinkOvaTargetPath",
+        "label": "OVA / 剧场版入库位置",
+        "type": "text",
+        "placeholder": "/data/media/剧场版/${title}",
+        "desc": "按需配置，使用时请勾选「下载完成」。"
+      }
+    ]
+  }
+}

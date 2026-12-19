@@ -24,6 +24,7 @@
         <module>ani-rss-plugin-shell</module>
         <module>ani-rss-plugin-file-move</module>
         <module>ani-rss-plugin-openlist-upload</module>
+        <module>ani-rss-plugin-hardlink</module>
     </modules>
 
     <properties>
