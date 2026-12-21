@@ -2,7 +2,7 @@
   "name": "OpenList 上传",
   "description": "下载完成后将文件上传到 OpenList，支持番剧和剧场版路径、洗版及上传后清理。",
   "owner": "wushuo894",
-  "repo": "ani-rss-plugin",
+  "repo": "ani-rss-plugins",
   "version": "${plugin.version}",
   "filename": "${project.artifactId}.jar",
   "minVersion": "${minVersion}",

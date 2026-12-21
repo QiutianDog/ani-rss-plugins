@@ -2,7 +2,7 @@
   "name": "Discord",
   "description": "Discord Webhook 通知插件，支持普通消息与带封面图的 Embed 富文本卡片。",
   "owner": "wushuo894",
-  "repo": "ani-rss-plugin",
+  "repo": "ani-rss-plugins",
   "version": "${plugin.version}",
   "filename": "${project.artifactId}.jar",
   "minVersion": "${minVersion}",

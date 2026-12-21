@@ -2,7 +2,7 @@
   "name": "Plex 刷新",
   "description": "Plex 媒体库刷新通知插件，支持指定媒体库名称或 ID、延迟刷新与强制刷新元数据。",
   "owner": "wushuo894",
-  "repo": "ani-rss-plugin",
+  "repo": "ani-rss-plugins",
   "version": "${plugin.version}",
   "filename": "${project.artifactId}.jar",
   "minVersion": "${minVersion}",

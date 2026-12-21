@@ -2,7 +2,7 @@
   "name": "企业微信机器人",
   "description": "企业微信群机器人通知插件，支持普通文本与 Markdown 消息格式。",
   "owner": "wushuo894",
-  "repo": "ani-rss-plugin",
+  "repo": "ani-rss-plugins",
   "version": "${plugin.version}",
   "filename": "${project.artifactId}.jar",
   "minVersion": "${minVersion}",

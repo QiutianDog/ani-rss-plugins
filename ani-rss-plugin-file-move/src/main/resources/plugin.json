@@ -2,7 +2,7 @@
   "name": "文件移动",
   "description": "下载完成后移动或复制文件，支持剧场版路径和删除目标位置的旧同集文件。",
   "owner": "wushuo894",
-  "repo": "ani-rss-plugin",
+  "repo": "ani-rss-plugins",
   "version": "${plugin.version}",
   "filename": "${project.artifactId}.jar",
   "minVersion": "${minVersion}",

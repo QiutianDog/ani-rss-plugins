@@ -2,7 +2,7 @@
   "name": "飞书机器人",
   "description": "飞书自定义群机器人通知插件，支持普通文本与签名校验。",
   "owner": "wushuo894",
-  "repo": "ani-rss-plugin",
+  "repo": "ani-rss-plugins",
   "version": "${plugin.version}",
   "filename": "${project.artifactId}.jar",
   "minVersion": "${minVersion}",

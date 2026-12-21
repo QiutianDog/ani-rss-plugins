@@ -2,7 +2,7 @@
   "name": "PushPlus",
   "description": "PushPlus（推送加）微信消息通知插件，支持多种消息模板、推送渠道与群组编码。",
   "owner": "wushuo894",
-  "repo": "ani-rss-plugin",
+  "repo": "ani-rss-plugins",
   "version": "${plugin.version}",
   "filename": "${project.artifactId}.jar",
   "minVersion": "${minVersion}",

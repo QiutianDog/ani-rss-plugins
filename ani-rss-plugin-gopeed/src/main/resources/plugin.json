@@ -2,7 +2,7 @@
   "name": "Gopeed",
   "description": "Gopeed（够快下载器）下载器插件",
   "owner": "wushuo894",
-  "repo": "ani-rss-plugin",
+  "repo": "ani-rss-plugins",
   "version": "${plugin.version}",
   "filename": "${project.artifactId}.jar",
   "minVersion": "${minVersion}",

@@ -2,7 +2,7 @@
   "name": "钉钉机器人",
   "description": "钉钉自定义群机器人通知插件，支持纯文本、Markdown 与 HmacSHA256 加签校验。",
   "owner": "wushuo894",
-  "repo": "ani-rss-plugin",
+  "repo": "ani-rss-plugins",
   "version": "${plugin.version}",
   "filename": "${project.artifactId}.jar",
   "minVersion": "${minVersion}",

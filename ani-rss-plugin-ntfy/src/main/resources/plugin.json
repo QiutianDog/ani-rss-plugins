@@ -2,7 +2,7 @@
   "name": "ntfy",
   "description": "ntfy 推送通知插件，支持官方与自托管服务、Access Token / Basic Auth 鉴权、优先级与标签。",
   "owner": "wushuo894",
-  "repo": "ani-rss-plugin",
+  "repo": "ani-rss-plugins",
   "version": "${plugin.version}",
   "filename": "${project.artifactId}.jar",
   "minVersion": "${minVersion}",

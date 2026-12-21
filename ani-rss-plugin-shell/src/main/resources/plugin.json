@@ -2,7 +2,7 @@
   "name": "执行外部程序",
   "description": "在通知触发时执行本地命令，支持通知模板变量和进程运行时限。",
   "owner": "wushuo894",
-  "repo": "ani-rss-plugin",
+  "repo": "ani-rss-plugins",
   "version": "${plugin.version}",
   "filename": "${project.artifactId}.jar",
   "minVersion": "${minVersion}",

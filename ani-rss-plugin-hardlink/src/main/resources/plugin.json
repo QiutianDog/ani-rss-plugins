@@ -2,7 +2,7 @@
   "name": "硬链接入库",
   "description": "下载完成后将订阅的视频和字幕硬链接到媒体库，保留原下载文件以便继续做种。",
   "owner": "wushuo894",
-  "repo": "ani-rss-plugin",
+  "repo": "ani-rss-plugins",
   "version": "${plugin.version}",
   "filename": "${project.artifactId}.jar",
   "minVersion": "${minVersion}",

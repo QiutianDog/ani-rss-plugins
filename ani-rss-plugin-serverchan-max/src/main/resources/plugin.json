@@ -2,7 +2,7 @@
   "name": "ServerChan Max",
   "description": "Server酱 Max 通知插件，支持 scx-uid-token 自动路由、Markdown 正文、番剧封面与多标签。",
   "owner": "wushuo894",
-  "repo": "ani-rss-plugin",
+  "repo": "ani-rss-plugins",
   "version": "${plugin.version}",
   "filename": "${project.artifactId}.jar",
   "minVersion": "${minVersion}",
