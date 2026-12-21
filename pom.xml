@@ -4,7 +4,7 @@
     <modelVersion>4.0.0</modelVersion>
 
     <groupId>ani.rss</groupId>
-    <artifactId>ani-rss-plugin</artifactId>
+    <artifactId>ani-rss-plugins</artifactId>
     <version>1.0.0</version>
     <packaging>pom</packaging>
 

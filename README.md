@@ -1,4 +1,4 @@
-# ani-rss-plugin
+# ani-rss-plugins
 
 `ani-rss` 官方外部插件聚合工程，用于扩展下载器、通知渠道、WebUI 等能力（要求 JDK 25+，`ani-rss >= 4.0.0`）。
 
@@ -46,8 +46,8 @@
 # 1. 在 ani-rss 主工程根目录安装 lib 依赖（可跳过前端构建与测试）
 mvn install -DskipTests -Dskip.installnodeandpnpm=true -Dskip.pnpm=true
 
-# 2. 在 ani-rss-plugin 目录编译打包全部插件
-cd ani-rss-plugin
+# 2. 在 ani-rss-plugins 目录编译打包全部插件
+cd ani-rss-plugins
 mvn clean package
 ```
 
@@ -87,12 +87,12 @@ mvn clean package
 
 ### 公共步骤
 
-1. 在 `ani-rss-plugin/pom.xml` 的 `<modules>` 中新增子模块目录。
+1. 在 `ani-rss-plugins/pom.xml` 的 `<modules>` 中新增子模块目录。
 2. 子模块 `pom.xml` 继承父工程并声明独立的 `<plugin.version>`：
    ```xml
    <parent>
        <groupId>ani.rss</groupId>
-       <artifactId>ani-rss-plugin</artifactId>
+       <artifactId>ani-rss-plugins</artifactId>
        <version>1.0.0</version>
    </parent>
 
