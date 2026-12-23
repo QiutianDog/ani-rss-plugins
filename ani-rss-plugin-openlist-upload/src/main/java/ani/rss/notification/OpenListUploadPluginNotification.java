@@ -27,6 +27,9 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
 
 import java.io.File;
+import java.io.IOException;
+import java.io.RandomAccessFile;
+import java.net.SocketTimeoutException;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -269,15 +272,98 @@ public class OpenListUploadPluginNotification implements BaseNotification {
         String url = connection.getServer() + "/api/fs/put";
         String filename = FileUtil.getName(localFilePath);
 
-        HttpReq
-                .put(url)
-                .setConfig(new HttpConfig().setBlockSize(8192))
-                .timeout(1000 * 60 * 2)
+        try {
+            HttpReq
+                    .put(url)
+                    .setConfig(new HttpConfig().setBlockSize(8192))
+                    .timeout(1000 * 60 * 2)
+                    .header(Header.AUTHORIZATION, connection.getApiKey())
+                    .header("As-Task", "false")
+                    .header("File-Path", URLUtil.encode(cloudFilePath + "/" + filename))
+                    .contentType("application/octet-stream")
+                    .body(ResourceUtil.getResourceObj(localFilePath))
+                    .then(res -> {
+                        Assert.isTrue(res.isOk(), "上传失败 {} 状态码:{}", localFilePath, res.getStatus());
+                        JsonObject jsonObject = GsonStatic.fromJson(res.body(), JsonObject.class);
+                        int code = jsonObject.get("code").getAsInt();
+                        log.info(jsonObject.toString());
+                        Assert.isTrue(code == 200, "上传失败 {} 状态码:{}", localFilePath, code);
+
+                        log.info("OpenList 上传完成 {}", filename);
+                    });
+        } catch (RuntimeException e) {
+            for (Throwable cause = e; cause != null; cause = cause.getCause()) {
+                if (cause instanceof SocketTimeoutException) {
+                    // 如果触发超时异常 重新走分片上传
+                    uploadFileMultipart(connection, localFilePath, cloudFilePath, filename);
+                    return;
+                }
+            }
+            throw e;
+        }
+    }
+
+    /**
+     * 分片上传文件
+     *
+     * @param connection    OpenList 地址和凭据
+     * @param localFilePath 本地文件位置
+     * @param cloudFilePath 云端文件位置
+     * @param filename      文件名
+     */
+    private void uploadFileMultipart(OpenListConfig connection, String localFilePath, String cloudFilePath, String filename) {
+        long fileSize = new File(localFilePath).length();
+
+        // 初始化分片信息
+        JsonObject initData = HttpReq
+                .post(connection.getServer() + "/api/fs/multipart/init")
+                .timeout(1000 * 60)
                 .header(Header.AUTHORIZATION, connection.getApiKey())
-                .header("As-Task", "false")
                 .header("File-Path", URLUtil.encode(cloudFilePath + "/" + filename))
-                .contentType("application/octet-stream")
-                .body(ResourceUtil.getResourceObj(localFilePath))
+                .header("X-File-Size", String.valueOf(fileSize))
+                .thenFunction(res -> {
+                    Assert.isTrue(res.isOk(), "上传失败 {} 状态码:{}", localFilePath, res.getStatus());
+                    JsonObject jsonObject = GsonStatic.fromJson(res.body(), JsonObject.class);
+                    int code = jsonObject.get("code").getAsInt();
+                    Assert.isTrue(code == 200, "上传失败 {} 状态码:{}", localFilePath, code);
+                    return jsonObject.getAsJsonObject("data");
+                });
+
+        String uploadId = initData.get("upload_id").getAsString();
+        long chunkSize = initData.get("chunk_size").getAsLong();
+        int totalChunks = initData.get("total_chunks").getAsInt();
+
+        // 分片上传附件
+        try (RandomAccessFile file = new RandomAccessFile(localFilePath, "r")) {
+            for (int i = 0; i < totalChunks; i++) {
+                byte[] bytes = new byte[(int) Math.min(chunkSize, fileSize - (long) i * chunkSize)];
+                file.seek((long) i * chunkSize);
+                file.readFully(bytes);
+
+                HttpReq
+                        .put(connection.getServer() + "/api/fs/multipart/chunk")
+                        .timeout(1000 * 60 * 2)
+                        .header(Header.AUTHORIZATION, connection.getApiKey())
+                        .header("X-Upload-Id", uploadId)
+                        .header("X-Chunk-Index", String.valueOf(i))
+                        .body(bytes)
+                        .then(res -> {
+                            Assert.isTrue(res.isOk(), "上传失败 {} 状态码:{}", localFilePath, res.getStatus());
+                            JsonObject jsonObject = GsonStatic.fromJson(res.body(), JsonObject.class);
+                            int code = jsonObject.get("code").getAsInt();
+                            Assert.isTrue(code == 200, "上传失败 {} 状态码:{}", localFilePath, code);
+                        });
+            }
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+
+        // 发送分片完成请求
+        HttpReq
+                .post(connection.getServer() + "/api/fs/multipart/complete")
+                .timeout(1000 * 60 * 10)
+                .header(Header.AUTHORIZATION, connection.getApiKey())
+                .header("X-Upload-Id", uploadId)
                 .then(res -> {
                     Assert.isTrue(res.isOk(), "上传失败 {} 状态码:{}", localFilePath, res.getStatus());
                     JsonObject jsonObject = GsonStatic.fromJson(res.body(), JsonObject.class);
