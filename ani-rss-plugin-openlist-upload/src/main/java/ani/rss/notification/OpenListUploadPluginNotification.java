@@ -29,7 +29,6 @@ import org.springframework.stereotype.Component;
 import java.io.File;
 import java.io.IOException;
 import java.io.RandomAccessFile;
-import java.net.SocketTimeoutException;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -89,6 +88,7 @@ public class OpenListUploadPluginNotification implements BaseNotification {
         String openListUploadOvaPath = MapUtil.getStr(params, "openListUploadOvaTargetPath", "/115/Media/剧场版/${title}");
         boolean deleteOldEpisode = MapUtil.getBool(params, "openListUploadDeleteOldEpisode", false);
         boolean deleteLocalFile = MapUtil.getBool(params, "openListUploadDeleteLocalFile", false);
+        boolean multipartUpload = MapUtil.getBool(params, "openListUploadMultipart", false);
 
         // 本地位置
         DownloadService downloadService = SpringUtil.getBean(DownloadService.class);
@@ -108,7 +108,7 @@ public class OpenListUploadPluginNotification implements BaseNotification {
         target = ReUtil.replaceAll(target, "^[A-z]:", "");
 
         if (ova) {
-            uploadOva(connection, localPath, target);
+            uploadOva(connection, localPath, target, multipartUpload);
             return true;
         }
 
@@ -117,7 +117,7 @@ public class OpenListUploadPluginNotification implements BaseNotification {
             deleteOldEpisode(openListUtil, localPath, target);
         }
 
-        upload(connection, openListUtil, localPath, target, deleteLocalFile);
+        upload(connection, openListUtil, localPath, target, deleteLocalFile, multipartUpload);
 
         return true;
     }
@@ -130,7 +130,7 @@ public class OpenListUploadPluginNotification implements BaseNotification {
     }
 
     /** 上传 OVA 和剧场版目录下的视频与字幕。 */
-    private void uploadOva(OpenListConfig connection, String localFilePath, String cloudFilePath) {
+    private void uploadOva(OpenListConfig connection, String localFilePath, String cloudFilePath, boolean multipartUpload) {
         List<File> files = FileUtils.listFileList(localFilePath);
         for (File file : files) {
             if (file.isDirectory()) {
@@ -145,7 +145,11 @@ public class OpenListUploadPluginNotification implements BaseNotification {
             }
 
             // 开始上传
-            uploadFile(connection, file.getAbsolutePath(), cloudFilePath);
+            if (multipartUpload) {
+                uploadFileMultipart(connection, file.getAbsolutePath(), cloudFilePath, name);
+            } else {
+                uploadFile(connection, file.getAbsolutePath(), cloudFilePath);
+            }
         }
     }
 
@@ -208,7 +212,7 @@ public class OpenListUploadPluginNotification implements BaseNotification {
 
     /** 上传番剧视频与字幕，配置允许时在上传成功后清理源文件。 */
     private void upload(OpenListConfig connection, OpenListUtil openListUtil,
-                        String localFilePath, String cloudFilePath, boolean deleteLocalFile) {
+                        String localFilePath, String cloudFilePath, boolean deleteLocalFile, boolean multipartUpload) {
         // 云端文件列表 存储为MAP便于根据文件名寻找
         Map<String, OpenListFileInfo> cloudFileMap = openListUtil.fsList(cloudFilePath, true)
                 .stream()
@@ -242,7 +246,11 @@ public class OpenListUploadPluginNotification implements BaseNotification {
 
             log.info("文件上传: {} => {}", file, cloudFilePath);
 
-            uploadFile(connection, file.getAbsolutePath(), cloudFilePath);
+            if (multipartUpload) {
+                uploadFileMultipart(connection, file.getAbsolutePath(), cloudFilePath, name);
+            } else {
+                uploadFile(connection, file.getAbsolutePath(), cloudFilePath);
+            }
 
             if (deleteLocalFile) {
                 log.info("删除本地文件 {}", file);
@@ -272,35 +280,24 @@ public class OpenListUploadPluginNotification implements BaseNotification {
         String url = connection.getServer() + "/api/fs/put";
         String filename = FileUtil.getName(localFilePath);
 
-        try {
-            HttpReq
-                    .put(url)
-                    .setConfig(new HttpConfig().setBlockSize(8192))
-                    .timeout(1000 * 60 * 2)
-                    .header(Header.AUTHORIZATION, connection.getApiKey())
-                    .header("As-Task", "false")
-                    .header("File-Path", URLUtil.encode(cloudFilePath + "/" + filename))
-                    .contentType("application/octet-stream")
-                    .body(ResourceUtil.getResourceObj(localFilePath))
-                    .then(res -> {
-                        Assert.isTrue(res.isOk(), "上传失败 {} 状态码:{}", localFilePath, res.getStatus());
-                        JsonObject jsonObject = GsonStatic.fromJson(res.body(), JsonObject.class);
-                        int code = jsonObject.get("code").getAsInt();
-                        log.info(jsonObject.toString());
-                        Assert.isTrue(code == 200, "上传失败 {} 状态码:{}", localFilePath, code);
+        HttpReq
+                .put(url)
+                .setConfig(new HttpConfig().setBlockSize(8192))
+                .timeout(1000 * 60 * 2)
+                .header(Header.AUTHORIZATION, connection.getApiKey())
+                .header("As-Task", "false")
+                .header("File-Path", URLUtil.encode(cloudFilePath + "/" + filename))
+                .contentType("application/octet-stream")
+                .body(ResourceUtil.getResourceObj(localFilePath))
+                .then(res -> {
+                    Assert.isTrue(res.isOk(), "上传失败 {} 状态码:{}", localFilePath, res.getStatus());
+                    JsonObject jsonObject = GsonStatic.fromJson(res.body(), JsonObject.class);
+                    int code = jsonObject.get("code").getAsInt();
+                    log.info(jsonObject.toString());
+                    Assert.isTrue(code == 200, "上传失败 {} 状态码:{}", localFilePath, code);
 
-                        log.info("OpenList 上传完成 {}", filename);
-                    });
-        } catch (RuntimeException e) {
-            for (Throwable cause = e; cause != null; cause = cause.getCause()) {
-                if (cause instanceof SocketTimeoutException) {
-                    // 如果触发超时异常 重新走分片上传
-                    uploadFileMultipart(connection, localFilePath, cloudFilePath, filename);
-                    return;
-                }
-            }
-            throw e;
-        }
+                    log.info("OpenList 上传完成 {}", filename);
+                });
     }
 
     /**
